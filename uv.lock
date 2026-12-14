@@ -605,7 +605,7 @@ wheels = [
 ]
 
 [[package]]
-name = "template-devnets"
+name = "hegota-devnets"
 version = "0.0.0"
 source = { virtual = "." }
 dependencies = [
