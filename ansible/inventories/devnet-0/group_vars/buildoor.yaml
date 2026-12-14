@@ -45,7 +45,8 @@ prysm_container_command_extra_args: >-
      + ['--prepare-all-payloads', '--subscribe-all-subnets'] }}
 lighthouse_container_command_extra_args: >-
   {{ lighthouse_container_command_extra_simple_args
-     + ['--always-prepare-payload', '--subscribe-all-subnets', '--import-all-attestations'] }}
+     + ['--always-prepare-payload', '--subscribe-all-subnets', '--import-all-attestations',
+        '--suggested-fee-recipient=' ~ ethereum_node_cl_validator_fee_recipient] }}
 lodestar_container_command_extra_args: >-
   {{ lodestar_container_command_extra_simple_args
      + ['--emitPayloadAttributes', '--subscribeAllSubnets'] }}
