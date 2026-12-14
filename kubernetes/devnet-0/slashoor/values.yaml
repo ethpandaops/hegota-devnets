@@ -1,0 +1,67 @@
+# Ansible managed. Don't change this file manually. Template info: /vendor/collections/ansible_collections/ethpandaops/general/roles/generate_kubernetes_config/templates/slashoor.yaml.j2
+
+slashoor:
+  fullnameOverride: slashoor
+  replicas: 1
+
+  image:
+    repository: ethpandaops/slashoor
+    tag: latest
+    pullPolicy: Always
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 1Gi
+
+  config:
+    beacon:
+      endpoints:
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-bootnode-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-buildoor-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-ethlambda-ethrex-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-ethlambda-nethermind-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-ethlambda-reth-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-lighthouse-erigon-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-lighthouse-ethrex-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-lighthouse-nethermind-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-lodestar-erigon-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-lodestar-ethrex-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-lodestar-reth-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-nimbus-besu-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-nimbus-geth-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-nimbus-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-prysm-besu-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-prysm-geth-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-prysm-reth-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-silver-erigon-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-silver-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-teku-besu-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-teku-nethermind-1.srv.hegota-devnet-0.ethpandaops.io
+        - https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-teku-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io
+      timeout: 30s
+
+    indexer:
+      max_epochs_to_keep: 54000
+
+    detector:
+      enabled: true
+
+    submitter:
+      enabled: true
+      dry_run: false
+
+    proposer:
+      enabled: true
+
+    dora:
+      enabled: true
+      url: https://dora.hegota-devnet-0.ethpandaops.io
+      scan_on_startup: true
+
+    # Committee resolution for deep history needs archive states; the Dora
+    # scan covers older proposer slashings, so keep the backfill shallow.
+    backfill_slots: 320

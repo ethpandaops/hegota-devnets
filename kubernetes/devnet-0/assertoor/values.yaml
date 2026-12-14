@@ -1,0 +1,155 @@
+# Ansible managed. Don't change this file manually. Template info: /vendor/collections/ansible_collections/ethpandaops/general/roles/generate_kubernetes_config/templates/assertoor.yaml.j2
+
+assertoor:
+  fullnameOverride: assertoor
+
+  image:
+    repository: ethpandaops/assertoor
+    tag: master-latest
+    pullPolicy: Always
+  resources:
+    requests:
+      cpu: 500m
+      memory: 500Mi
+    limits:
+      cpu: 2000m
+      memory: 2Gi
+
+  ingress:
+    enabled: true
+    className: traefik-devnets
+    annotations:
+      ethpandaops.io/exposure: "public"
+      traefik.ingress.kubernetes.io/router.middlewares: traefik-devnets-pandamenu@kubernetescrd
+    hosts:
+      - host: assertoor.hegota-devnet-0.ethpandaops.io
+        paths:
+          - path: /
+            pathType: Prefix
+
+  persistence:
+    enabled: true
+
+  authProviderUrl: "https://auth.hegota-devnet-0.ethpandaops.io"
+
+  endpoints:
+    - name:  bootnode-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-bootnode-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-bootnode-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  buildoor-lighthouse-geth-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-buildoor-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-buildoor-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  ethlambda-ethrex-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-ethlambda-ethrex-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-ethlambda-ethrex-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  ethlambda-nethermind-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-ethlambda-nethermind-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-ethlambda-nethermind-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  ethlambda-reth-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-ethlambda-reth-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-ethlambda-reth-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  lighthouse-erigon-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-lighthouse-erigon-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-lighthouse-erigon-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  lighthouse-ethrex-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-lighthouse-ethrex-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-lighthouse-ethrex-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  lighthouse-geth-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  lighthouse-nethermind-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-lighthouse-nethermind-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-lighthouse-nethermind-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  lodestar-erigon-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-lodestar-erigon-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-lodestar-erigon-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  lodestar-ethrex-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-lodestar-ethrex-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-lodestar-ethrex-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  lodestar-reth-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-lodestar-reth-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-lodestar-reth-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  nimbus-besu-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-nimbus-besu-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-nimbus-besu-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  nimbus-geth-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-nimbus-geth-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-nimbus-geth-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  nimbus-nimbusel-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-nimbus-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-nimbus-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  prysm-besu-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-prysm-besu-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-prysm-besu-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  prysm-geth-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-prysm-geth-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-prysm-geth-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  prysm-reth-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-prysm-reth-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-prysm-reth-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  silver-erigon-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-silver-erigon-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-silver-erigon-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  silver-nimbusel-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-silver-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-silver-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  teku-besu-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-teku-besu-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-teku-besu-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  teku-nethermind-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-teku-nethermind-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-teku-nethermind-1.srv.hegota-devnet-0.ethpandaops.io
+    - name:  teku-nimbusel-1
+      executionUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-teku-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io
+      consensusUrl: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@bn-teku-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io
+
+  validatorNamesInventory: https://config.hegota-devnet-0.ethpandaops.io/api/v1/nodes/validator-ranges
+  globalVariables:
+    walletPrivkey: "<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.assertoor_private_key}>"
+    clientPairNames:
+      - bootnode-1
+      - buildoor-lighthouse-geth-1
+      - ethlambda-ethrex-1
+      - ethlambda-nethermind-1
+      - ethlambda-reth-1
+      - lighthouse-erigon-1
+      - lighthouse-ethrex-1
+      - lighthouse-geth-1
+      - lighthouse-nethermind-1
+      - lodestar-erigon-1
+      - lodestar-ethrex-1
+      - lodestar-reth-1
+      - nimbus-besu-1
+      - nimbus-geth-1
+      - nimbus-nimbusel-1
+      - prysm-besu-1
+      - prysm-geth-1
+      - prysm-reth-1
+      - silver-erigon-1
+      - silver-nimbusel-1
+      - teku-besu-1
+      - teku-nethermind-1
+      - teku-nimbusel-1
+    validatorPairNames:
+      - ethlambda-ethrex-1
+      - ethlambda-nethermind-1
+      - ethlambda-reth-1
+      - lighthouse-erigon-1
+      - lighthouse-ethrex-1
+      - lighthouse-nethermind-1
+      - lodestar-erigon-1
+      - lodestar-ethrex-1
+      - lodestar-reth-1
+      - nimbus-besu-1
+      - nimbus-geth-1
+      - nimbus-nimbusel-1
+      - prysm-besu-1
+      - prysm-geth-1
+      - prysm-reth-1
+      - silver-erigon-1
+      - silver-nimbusel-1
+      - teku-besu-1
+      - teku-nethermind-1
+      - teku-nimbusel-1
+
+  assertoorTests: []
