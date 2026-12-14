@@ -102,6 +102,16 @@
     - role: ethpandaops.general.brakebear
       tags: [brakebear]
 
+- hosts: silver
+  become: true
+  roles:
+    - role: ethpandaops.general.validator_keys
+      when: validator_start is defined and validator_end is defined
+      tags: [ethereum, validator_keys]
+    - role: ethpandaops.general.lighthouse
+      when: validator_start is defined and validator_end is defined
+      tags: [ethereum, ethereum_node]
+
 - hosts: bootnode
   become: true
   tasks:

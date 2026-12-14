@@ -4,8 +4,16 @@ bootstrap_default_user_authorized_keys_github_team_cl: >-
   {{ (query('ethpandaops.general.url_cached', coredevs_api_url ~ '/api/v1/users/silver?format=txt', errors='ignore') | default([], true) | select | list)
      + silver_extra_github_users }}
 
+# role: validator_keys
+validator_keys_sync_files:
+  - src: "{{ inventory_dir }}/files/validator_keys/{{ inventory_hostname }}/keys/"
+    dest: "{{ lighthouse_validator_datadir }}/keys/"
+  - src: "{{ inventory_dir }}/files/validator_keys/{{ inventory_hostname }}/secrets/"
+    dest: "{{ lighthouse_validator_datadir }}/secrets/"
+
 # role: ethpandaops.general.ethereum_node
 ethereum_node_cl: silver
+ethereum_node_cl_validator_enabled: false
 
 # role: ethpandaops.general.silver
 silver_container_name: beacon
@@ -54,3 +62,20 @@ silver_config: |
   checkpoint_sync_urls = ["{{ checkpoint_sync_url }}"]
   {% endif %}
 silver_container_pull: true
+
+# role: ethpandaops.general.lighthouse
+lighthouse_enabled: false
+lighthouse_validator_enabled: true
+lighthouse_beacon_endpoint: "http://{{ silver_container_name }}:{{ ethereum_node_cl_ports_http_beacon }}"
+lighthouse_validator_fee_recipient: "{{ ethereum_node_cl_validator_fee_recipient }}"
+lighthouse_validator_datadir: /data/lighthouse-validator
+lighthouse_validator_container_name: validator
+lighthouse_validator_container_image: "{{ default_ethereum_client_images.lighthouse }}"
+lighthouse_validator_container_networks: "{{ docker_networks_shared }}"
+lighthouse_validator_container_volumes:
+  - "{{ lighthouse_validator_datadir }}:/validator-data"
+  - "{{ eth_testnet_config_dir }}:/network-config:ro"
+lighthouse_validator_container_command_extra_args:
+  - --testnet-dir=/network-config
+  - --graffiti={{ inventory_hostname }}
+lighthouse_container_pull: true
