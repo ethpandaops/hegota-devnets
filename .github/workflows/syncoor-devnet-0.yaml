@@ -12,9 +12,9 @@ on:
         default: '"geth","reth","nethermind","besu","erigon","nimbusel","ethrex"'
         type: string
       cl-client:
-        description: 'Comma-separated list of consensus layer clients (lighthouse,teku,prysm,nimbus,lodestar,grandine)'
+        description: 'Comma-separated list of consensus layer clients (lighthouse,teku,prysm,nimbus,lodestar)'
         required: false
-        default: '"lighthouse","teku","prysm","nimbus","lodestar","grandine"'
+        default: '"lighthouse","teku","prysm","nimbus","lodestar"'
         type: string
       runconfig:
         description: >
@@ -55,13 +55,13 @@ on:
         required: false
         default: >-
           {
-            "besu": "hyperledger/besu:latest",
-            "geth": "ethereum/client-go:stable",
-            "erigon": "erigontech/erigon:latest",
-            "nethermind": "nethermind/nethermind:latest",
-            "reth": "ghcr.io/paradigmxyz/reth",
-            "nimbusel": "ethpandaops/nimbus-eth1:master",
-            "ethrex": "ghcr.io/lambdaclass/ethrex:latest"
+            "besu": "ethpandaops/besu:hegota-devnet-0",
+            "geth": "ethpandaops/geth:hegota-devnet-0",
+            "erigon": "ethpandaops/erigon:hegota-devnet-0",
+            "nethermind": "ethpandaops/nethermind:hegota-devnet-0",
+            "reth": "ethpandaops/reth:hegota-devnet-0",
+            "nimbusel": "ethpandaops/nimbus-eth1:hegota-devnet-0",
+            "ethrex": "ethpandaops/ethrex:hegota-devnet-0"
           }
         type: string
       cl-image:
@@ -69,12 +69,11 @@ on:
         required: false
         default: >-
           {
-            "lighthouse": "sigp/lighthouse:latest",
-            "teku": "consensys/teku:latest",
-            "prysm": "offchainlabs/prysm-beacon-chain:stable",
-            "nimbus": "statusim/nimbus-eth2:amd64-latest",
-            "lodestar": "chainsafe/lodestar:latest",
-            "grandine": "sifrai/grandine:stable"
+            "lighthouse": "ethpandaops/lighthouse:hegota-devnet-0",
+            "teku": "ethpandaops/teku:hegota-devnet-0",
+            "prysm": "ethpandaops/prysm-beacon-chain:hegota-devnet-0",
+            "nimbus": "ethpandaops/nimbus-eth2:hegota-devnet-0",
+            "lodestar": "ethpandaops/lodestar:hegota-devnet-0"
           }
         type: string
 
@@ -100,7 +99,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        network: ["template-devnet-0"]
+        network: ["hegota-devnet-0"]
         el-client: >-
           ${{
             fromJSON(format('[{0}]', inputs.el-client || '
@@ -119,8 +118,7 @@ jobs:
               "teku",
               "prysm",
               "nimbus",
-              "lodestar",
-              "grandine"
+              "lodestar"
           '))}}
         cl-nodetype: >-
           ${{
