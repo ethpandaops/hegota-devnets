@@ -28,11 +28,28 @@ variable "nodes" {
   description = "List of node definitions for the devnet"
   default = [
     { name = "bootnode", count = 1, cloud = "digitalocean" },
-    { name = "mev-relay", count = 1, cloud = "hetzner", size = "ccx53" },
-    { name = "buildoor-prysm-geth", count = 1, cloud = "hetzner" },
-    { name = "lighthouse-geth", count = 2, cloud = "digitalocean", validator_start = 0, validator_end = 400 },
-    { name = "lighthouse-geth", count = 1, cloud = "hetzner", validator_start = 400, validator_end = 500 },
-    { name = "prysm-nethermind", count = 1, cloud = "hetzner", validator_start = 500, validator_end = 550 },
+    { name = "lighthouse-geth", count = 1, cloud = "digitalocean", supernode = true, validator_start = 0, validator_end = 200 },
+    { name = "lighthouse-nethermind", count = 1, cloud = "digitalocean", supernode = true, validator_start = 200, validator_end = 400 },
+    { name = "lighthouse-erigon", count = 1, cloud = "digitalocean", supernode = true, validator_start = 400, validator_end = 600 },
+    { name = "lighthouse-ethrex", count = 1, cloud = "digitalocean", supernode = true, validator_start = 600, validator_end = 800 },
+    { name = "prysm-geth", count = 1, cloud = "digitalocean", supernode = true, validator_start = 800, validator_end = 1000 },
+    { name = "prysm-besu", count = 1, cloud = "digitalocean", supernode = true, validator_start = 1000, validator_end = 1200 },
+    { name = "prysm-reth", count = 1, cloud = "digitalocean", supernode = true, validator_start = 1200, validator_end = 1400 },
+    { name = "teku-besu", count = 1, cloud = "digitalocean", supernode = true, validator_start = 1400, validator_end = 1600 },
+    { name = "teku-nethermind", count = 1, cloud = "digitalocean", supernode = true, validator_start = 1600, validator_end = 1800 },
+    { name = "teku-nimbusel", count = 1, cloud = "digitalocean", supernode = true, validator_start = 1800, validator_end = 2000 },
+    { name = "lodestar-reth", count = 1, cloud = "digitalocean", supernode = true, validator_start = 2000, validator_end = 2200 },
+    { name = "lodestar-ethrex", count = 1, cloud = "digitalocean", supernode = true, validator_start = 2200, validator_end = 2400 },
+    { name = "lodestar-erigon", count = 1, cloud = "digitalocean", supernode = true, validator_start = 2400, validator_end = 2600 },
+    { name = "nimbus-geth", count = 1, cloud = "digitalocean", supernode = true, validator_start = 2600, validator_end = 2800 },
+    { name = "nimbus-besu", count = 1, cloud = "digitalocean", supernode = true, validator_start = 2800, validator_end = 3000 },
+    { name = "nimbus-nimbusel", count = 1, cloud = "digitalocean", supernode = true, validator_start = 3000, validator_end = 3200 },
+    { name = "ethlambda-nethermind", count = 1, cloud = "digitalocean", supernode = true, validator_start = 3200, validator_end = 3400 },
+    { name = "ethlambda-reth", count = 1, cloud = "digitalocean", supernode = true, validator_start = 3400, validator_end = 3600 },
+    { name = "ethlambda-ethrex", count = 1, cloud = "digitalocean", supernode = true, validator_start = 3600, validator_end = 3800 },
+    { name = "silver-erigon", count = 1, cloud = "digitalocean", supernode = true, validator_start = 3800, validator_end = 4000 },
+    { name = "silver-nimbusel", count = 1, cloud = "digitalocean", supernode = true, validator_start = 4000, validator_end = 4200 },
+    { name = "buildoor-lighthouse-geth", count = 1, cloud = "digitalocean", size = "s-8vcpu-32gb-640gb-intel", builder_start = 0 },
   ]
 
   validation {
