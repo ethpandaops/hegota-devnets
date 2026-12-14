@@ -1,0 +1,59 @@
+# Ansible managed. Don't change this file manually. Template info: /vendor/collections/ansible_collections/ethpandaops/general/roles/generate_kubernetes_config/templates/spamoor.yaml.j2
+
+spamoor:
+  fullnameOverride: spamoor
+  image:
+    repository: ethpandaops/spamoor
+    tag: master-latest
+    pullPolicy: Always
+  resources:
+    requests:
+      cpu: 250m
+      memory: 500Mi
+    limits:
+      cpu: 2000m
+      memory: 2Gi
+  ingress:
+    enabled: true
+    className: traefik-devnets
+    annotations:
+      ethpandaops.io/exposure: "public"
+      traefik.ingress.kubernetes.io/router.middlewares: traefik-devnets-pandamenu@kubernetescrd
+    hosts:
+      - host: spamoor.hegota-devnet-0.ethpandaops.io
+        paths:
+          - path: /
+            pathType: Prefix
+
+  customArgs:
+    - --fulu-activation=1797247200
+
+  persistence:
+    enabled: true
+
+  privateKey: "<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.spamoor_private_key}>"
+  authProviderUrl: "https://auth.hegota-devnet-0.ethpandaops.io"
+  rpcEndpoints:
+  - "group(bootnode-1)name(bootnode-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-bootnode-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(buildoor,lighthouse,geth,1,buildoor-lighthouse-geth-1)name(buildoor-lighthouse-geth-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-buildoor-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(ethlambda-ethrex-1)name(ethlambda-ethrex-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-ethlambda-ethrex-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(ethlambda-nethermind-1)name(ethlambda-nethermind-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-ethlambda-nethermind-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(ethlambda-reth-1)name(ethlambda-reth-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-ethlambda-reth-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(lighthouse-erigon-1)name(lighthouse-erigon-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-lighthouse-erigon-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(lighthouse-ethrex-1)name(lighthouse-ethrex-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-lighthouse-ethrex-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(lighthouse-geth-1)name(lighthouse-geth-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-lighthouse-geth-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(lighthouse-nethermind-1)name(lighthouse-nethermind-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-lighthouse-nethermind-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(lodestar-erigon-1)name(lodestar-erigon-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-lodestar-erigon-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(lodestar-ethrex-1)name(lodestar-ethrex-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-lodestar-ethrex-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(lodestar-reth-1)name(lodestar-reth-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-lodestar-reth-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(nimbus-besu-1)name(nimbus-besu-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-nimbus-besu-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(nimbus-geth-1)name(nimbus-geth-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-nimbus-geth-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(nimbus-nimbusel-1)name(nimbus-nimbusel-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-nimbus-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(prysm-besu-1)name(prysm-besu-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-prysm-besu-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(prysm-geth-1)name(prysm-geth-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-prysm-geth-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(prysm-reth-1)name(prysm-reth-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-prysm-reth-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(silver-erigon-1)name(silver-erigon-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-silver-erigon-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(silver-nimbusel-1)name(silver-nimbusel-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-silver-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(teku-besu-1)name(teku-besu-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-teku-besu-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(teku-nethermind-1)name(teku-nethermind-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-teku-nethermind-1.srv.hegota-devnet-0.ethpandaops.io"
+  - "group(teku-nimbusel-1)name(teku-nimbusel-1)https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.hegota-devnets.node_ingress.combined}>@rpc-teku-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io"
