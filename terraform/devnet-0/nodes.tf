@@ -47,6 +47,8 @@ variable "nodes" {
     { name = "ethlambda-nethermind", count = 1, cloud = "digitalocean", supernode = true, validator_start = 3200, validator_end = 3400 },
     { name = "ethlambda-reth", count = 1, cloud = "digitalocean", supernode = true, validator_start = 3400, validator_end = 3600 },
     { name = "ethlambda-ethrex", count = 1, cloud = "digitalocean", supernode = true, validator_start = 3600, validator_end = 3800 },
+    { name = "silver-erigon", count = 1, cloud = "digitalocean", supernode = true },
+    { name = "silver-nimbusel", count = 1, cloud = "digitalocean", supernode = true },
     { name = "buildoor-lighthouse-geth", count = 1, cloud = "digitalocean", size = "s-8vcpu-32gb-640gb-intel", builder_start = 0 },
   ]
 

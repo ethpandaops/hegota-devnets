@@ -8,6 +8,7 @@ default_ethereum_client_images:
   teku: ethpandaops/teku:hegota-devnet-0
   grandine: ethpandaops/grandine:develop
   ethlambda: ethpandaops/ethlambda:hegota-devnet-0
+  silver: ethpandaops/silver:hegota-devnet-0
   ### Execution layer clients
   besu: ethpandaops/besu:hegota-devnet-0
   geth: ethpandaops/geth:hegota-devnet-0
