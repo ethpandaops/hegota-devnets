@@ -14,6 +14,7 @@ This repository contains the infrastructure code used to setup ~all~ dev/testnet
 
 Status   | Network    | Links   | Ansible                                                      | Terraform | Kubernetes
 ------   | --------   | ----     |  -----                                                       | -------   | ------
+ 🟡 Pending | [hegota-devnet-1](https://hegota-devnet-1.ethpandaops.io/) | [Spec](https://notes.ethereum.org/@ethpandaops/hegota-devnet-1) / [Network config](network-configs/devnet-1) / [Inventory](https://config.hegota-devnet-1.ethpandaops.io/api/v1/nodes/inventory) / [Validator ranges](https://config.hegota-devnet-1.ethpandaops.io/api/v1/nodes/validator-ranges) | [🔗](ansible/inventories/devnet-1) | [🔗](terraform/devnet-1) | [🔗](kubernetes/devnet-1)
  🔴 | [hegota-devnet-0](https://hegota-devnet-0.ethpandaops.io/)   | [Network config](network-configs/devnet-0) / [Inventory](https://config.hegota-devnet-0.ethpandaops.io/api/v1/nodes/inventory) / [Validator ranges](https://config.hegota-devnet-0.ethpandaops.io/api/v1/nodes/validator-ranges)    | [🔗](ansible/inventories/devnet-0) | [🔗](terraform/devnet-0) | [🔗](kubernetes/devnet-0)
 
 # Development
