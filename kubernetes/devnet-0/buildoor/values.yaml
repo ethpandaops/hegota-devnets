@@ -5,7 +5,7 @@ buildoor-overview:
   image:
     repository: ethpandaops/buildoor
     tag: main
-    pullPolicy: IfNotPresent
+    pullPolicy: Always
 
   resources:
     requests:
