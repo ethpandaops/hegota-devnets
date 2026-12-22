@@ -6,7 +6,7 @@ default_ethereum_client_images:
   prysm: ethpandaops/prysm-beacon-chain:hegota-devnet-1
   prysm_validator: ethpandaops/prysm-validator:hegota-devnet-1
   teku: ethpandaops/teku:hegota-devnet-1
-  grandine: ethpandaops/grandine:develop
+  grandine: ethpandaops/grandine:hegota-devnet-1
   ethlambda: ethpandaops/ethlambda:hegota-devnet-1
   silver: ethpandaops/silver:hegota-devnet-1
   ### Execution layer clients
